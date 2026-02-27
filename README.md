@@ -1,14 +1,28 @@
-# 🗜️ squish
+# squish
+
+[![PyPI version](https://img.shields.io/pypi/v/squish-cli.svg)](https://pypi.org/project/squish-cli/)
+[![Python versions](https://img.shields.io/pypi/pyversions/squish-cli.svg)](https://pypi.org/project/squish-cli/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Fast image & video compression CLI tool.
 
-## Install
+## Installation
 
 ```bash
-pip install -e .
+pip install squish-cli
 ```
 
-> **Requires FFmpeg** for video compression: `brew install ffmpeg` / `sudo apt install ffmpeg`
+**Requires FFmpeg** for video compression:
+```bash
+# macOS
+brew install ffmpeg
+
+# Ubuntu/Debian
+sudo apt install ffmpeg
+
+# Windows
+winget install ffmpeg
+```
 
 ## Usage
 
@@ -63,16 +77,24 @@ squish info video.mp4
 | `--output` | `-o` | Custom output path |
 | `--overwrite` | | Overwrite existing files |
 
-## How quality maps to compression
+## Quality Guide
 
 ### Images
-- **90-100**: Near lossless, minimal size reduction
-- **70-89**: Good quality, noticeable size reduction
-- **40-69**: Decent quality, significant compression
-- **1-39**: Low quality, maximum compression
+| Quality | Result |
+|---------|--------|
+| 90-100 | Near lossless, minimal size reduction |
+| 70-89 | Good quality, noticeable size reduction |
+| 40-69 | Decent quality, significant compression |
+| 1-39 | Low quality, maximum compression |
 
 ### Videos (CRF mapping)
-- **quality 100** → CRF 15 (near lossless)
-- **quality 80** → CRF 23 (good quality)
-- **quality 50** → CRF 30 (medium)
-- **quality 1** → CRF 40 (low quality, small file)
+| Quality | CRF | Result |
+|---------|-----|--------|
+| 100 | 15 | Near lossless |
+| 80 | 23 | Good quality |
+| 50 | 30 | Medium |
+| 1 | 40 | Low quality, small file |
+
+## License
+
+MIT
